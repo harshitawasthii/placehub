@@ -1,0 +1,22 @@
+CREATE TABLE IF NOT EXISTS students (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id UUID REFERENCES users(id) ON DELETE CASCADE,
+  roll_no VARCHAR(20) UNIQUE NOT NULL,
+  full_name VARCHAR(100) NOT NULL,
+  branch VARCHAR(10) NOT NULL CHECK (branch IN ('CSE','ECE','ME','EE','CE','IT')),
+  year INTEGER NOT NULL CHECK (year BETWEEN 1 AND 4),
+  cgpa DECIMAL(4,2) NOT NULL CHECK (cgpa BETWEEN 0 AND 10),
+  backlog_count INTEGER DEFAULT 0,
+  phone VARCHAR(15),
+  linkedin_url TEXT,
+  resume_url TEXT,
+  skills TEXT[] DEFAULT '{}',
+  internship_count INTEGER DEFAULT 0,
+  contest_rank INTEGER,
+  mock_tests_taken INTEGER DEFAULT 0,
+  resume_complete BOOLEAN DEFAULT FALSE,
+  placement_status VARCHAR(20) DEFAULT 'eligible' CHECK (placement_status IN ('eligible','placed','not_eligible','opted_out')),
+  readiness_score INTEGER DEFAULT 0,
+  created_at TIMESTAMPTZ DEFAULT NOW(),
+  updated_at TIMESTAMPTZ DEFAULT NOW()
+);
